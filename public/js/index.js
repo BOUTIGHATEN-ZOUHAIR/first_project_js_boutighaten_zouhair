@@ -1,4 +1,3 @@
-const { Activity } = require("react")
 
 let database = []
 
@@ -69,12 +68,39 @@ class Account {
         })
         this.addHistory(`investment: -${amount} DH`)
         console.log(`you invested ${amount} DH`);
-        
+
     }
 
     showHistory() {
+        if (amount <= 0 || amount > this.balance) {
+            console.log("invalid investment amount.")
+            return
+        }
 
+        this.balance -= amount
+
+        this.investments.push({
+            amount: amount,
+            remaining: amount * 1.20
+        })
+
+        this.addHistory(`investment: -${amount} DH`)
+
+        console.log(`you invested ${amount} DH`)
     }
+
+    showHistory() {
+        console.log("\n===== TRANSACTION HISTORY =====")
+
+        if (this.history.length === 0) {
+            console.log("no transactions yet.")
+        }
+
+        for (let transaction of this.history) {
+            console.log(transaction)
+        }
+    }
+
 }
 
 // function signUP
@@ -88,8 +114,9 @@ function signUP() {
     let nameRegex = /^[A-Z][a-z]+(?: [A-Z][a-z]+)*$/
     let nameLength = name.replaceAll(" ", "").length
 
-    if (name !== name.trim() || !nameRegex.test(name || name.length < 5)) {
+    if (name !== name.trim() || !nameRegex.test(name) || nameLength < 5) {
         console.log("invalide name");
+        alert("invalide name")
         return
     }
 
@@ -102,6 +129,7 @@ function signUP() {
 
     if (email !== email.trim() || email.length < 10 || !emailRegex.test(email) || database.some(e => e.email === email)) {
         console.log("invalide email");
+        alert("invalide email")
         return
     }
     let age = Number(prompt("enter your age :"))
@@ -109,6 +137,7 @@ function signUP() {
         return
     if (!/^\d{1,2}$/.test(age)) {
         console.log("invalid age.")
+        alert("invalid age.")
         return
     }
     let password = prompt("Creat your password:")
@@ -120,6 +149,7 @@ function signUP() {
         password.length < 7 || !specialCharacters.some(c => password.includes(c))) {
 
         console.log("invalid password.");
+        alert("invalid password.")
         return
     }
 
@@ -130,6 +160,7 @@ function signUP() {
 
     if (password !== confirmPassword) {
         console.log("passwords do not match.")
+        alert("passwords do not match.")
         return
     }
 
@@ -137,6 +168,7 @@ function signUP() {
 
     if (!Number.isFinite(balance) || balance < 0) {
         console.log("invalid balance. ");
+        alert("invalid balance.")
         return
     }
 
@@ -144,6 +176,7 @@ function signUP() {
 
     database.push(newAccount)
     console.log("acount created aucceflly.");
+    alert("acount created aucceflly.")
 
 }
 
@@ -159,6 +192,7 @@ function login() {
     let account = database.find(user => user.email === email)
     if (!account) {
         console.log("email not found.")
+        alert("email not found.")
         return
     }
 
@@ -169,6 +203,7 @@ function login() {
 
     if (password !== account.password) {
         console.log("Iicorrect password.")
+        alert("Iicorrect password.")
         return
     }
 
@@ -203,6 +238,7 @@ function login() {
     }
 
     console.log(`pdated balance: ${account.balance} DH`)
+    alert(`pdated balance: ${account.balance} DH`)
 
     bankServices(account)
 }
@@ -218,6 +254,7 @@ function changePassword() {
     let account = database.find(user => user.email === email)
     if (!account) {
         console.log("account not found.");
+        alert("account not found.")
         return
     }
 
@@ -227,6 +264,7 @@ function changePassword() {
         return
     if (oldPassword !== account.password) {
         console.log("incorrect password.");
+        alert("incorrect password.")
         return
     }
     let newPassword = prompt("enter your password:")
@@ -242,6 +280,7 @@ function changePassword() {
         !specialCharacters.some(char => newPassword.includes(char))
     ) {
         console.log("invalid new password.")
+        alert("invalid new password.")
         return
     }
 
@@ -252,11 +291,13 @@ function changePassword() {
 
     if (newPassword !== confirmPassword) {
         console.log("password do not match.");
+        alert("password do not match.")
         return
     }
 
     account.password = newPassword
     console.log("password chaged successfully.");
+    alert("password chaged successfully.")
 
 }
 
@@ -265,7 +306,7 @@ function bankServices(account) {
     let active = true
 
     while (active) {
-        console.log(`
+        alert(prompt(`
 ========= BANK SERVICES ========\n
 \n
 1. Logout\n
@@ -274,7 +315,7 @@ function bankServices(account) {
 4. Take a Loan\n
 5. Invest\n
 6. History
-        `)
+        `))
 
         let choice = prompt("choise a service:")
         if (choice === null || choice.toLocaleLowerCase() === "exit") {
@@ -283,6 +324,7 @@ function bankServices(account) {
         switch (choice) {
             case "1":
                 console.log("logged out successfully.");
+                alert("logged out successfully.")
                 active = false
                 break;
             case "2": {
@@ -293,6 +335,7 @@ function bankServices(account) {
                     account.withdraw(amount)
                 } else {
                     console.log("invalid amount.")
+                    alert("invalid amount.")
                 }
 
                 break
@@ -306,6 +349,7 @@ function bankServices(account) {
                     account.deposit(amount)
                 } else {
                     console.log("invalid amount.")
+                    alert("invalid amount.")
                 }
 
                 break
@@ -319,6 +363,7 @@ function bankServices(account) {
                     account.takeLoan(amount)
                 } else {
                     console.log("invalid amount.")
+                    alert("invalid amount.")
                 }
 
                 break
@@ -332,6 +377,7 @@ function bankServices(account) {
                     account.invest(amount)
                 } else {
                     console.log("invalid amount.")
+                    alert("invalid amount.")
                 }
 
                 break
@@ -344,22 +390,24 @@ function bankServices(account) {
 
             default:
                 console.log("invalid choice.");
+                alert("invalid choice.")
                 break;
         }
         console.log(`current balance: ${account.balance} DH`);
+        alert(`current balance: ${account.balance} DH`)
     }
 }
 let running = true
 
 while (running) {
-    console.log(`
+    alert(prompt(`
 ======== WELCOME TO OUR BANK ========\n
 \n
 1. Sign Up\n
 2. Login\n
 3. Change Password\n
 4. Exit
-    `)
+    `))
     let choice = prompt("choose an option:")
 
     if (choice === null || choice.toLowerCase() === "exit") {
@@ -377,11 +425,12 @@ while (running) {
             break;
         case "4":
             console.log("thank you for using our bank.");
+            alert("thank you for using our bank.")
             running = false
             break;
         default:
             console.log("invalid choice.");
-
+            alert("invalid choice.")
             break;
     }
 }
