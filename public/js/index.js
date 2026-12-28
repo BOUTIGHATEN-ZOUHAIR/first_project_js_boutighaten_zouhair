@@ -1,3 +1,5 @@
+const { Activity } = require("react")
+
 let database = []
 
 class Account {
@@ -216,5 +218,94 @@ function changePassword() {
     account.password = newPassword
     console.log("password chaged successfully.");
     
+}
 
+function bankServices(account){
+
+    let active = true
+
+    while (active){
+        console.log(`
+========= BANK SERVICES ========\n
+
+1. Logout\n
+2. Withdraw Money\n
+3. Deposit Money\n
+4. Take a Loan\n
+5. Invest\n
+6. History
+        `)
+
+            let choice = prompt("choise a service:")
+            if(choice ===null || choice.toLocaleLowerCase() === "exit"){
+                continue
+            }
+            switch (choice) {
+                case "1":
+                    console.log("logged out successfully.");
+                    active = false
+                    break;
+                case "2": {
+
+                let amount = Number(prompt("enter withdrawal amount:"))
+
+                if (Number.isFinite(amount)) {
+                    account.withdraw(amount)
+                } else {
+                    console.log("invalid amount.")
+                }
+
+                break
+            }
+
+            case "3": {
+
+                let amount = Number(prompt("enter deposit amount:"))
+
+                if (Number.isFinite(amount)) {
+                    account.deposit(amount)
+                } else {
+                    console.log("invalid amount.")
+                }
+
+                break
+            }
+
+            case "4": {
+
+                let amount = Number(prompt("enter loan amount:"))
+
+                if (Number.isFinite(amount)) {
+                    account.takeLoan(amount)
+                } else {
+                    console.log("invalid amount.")
+                }
+
+                break
+            }
+
+            case "5": {
+
+                let amount = Number(prompt("enter investment amount:"))
+
+                if (Number.isFinite(amount)) {
+                    account.invest(amount)
+                } else {
+                    console.log("invalid amount.")
+                }
+
+                break
+            }
+
+            case "6":
+
+                account.showHistory()
+                break
+            
+                default:
+                    console.log("invalid choice.");
+                    break;
+            }
+            console.log(`current balance: ${account.balance} DH`);  
+    }
 }
