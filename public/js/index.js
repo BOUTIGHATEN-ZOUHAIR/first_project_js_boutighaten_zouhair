@@ -58,7 +58,18 @@ class Account {
     }
 
     invest(amount) {
-      
+        if (amount <= 0 || amount > this.balance) {
+            console.log("invalid investment amount");
+            return
+        }
+        this.balance -= amount
+        this.investments.push({
+            amount: amount,
+            remaining: amount * 1.20
+        })
+        this.addHistory(`investment: -${amount} DH`)
+        console.log(`you invested ${amount} DH`);
+        
     }
 
     showHistory() {
