@@ -37,7 +37,7 @@ class Account {
 
 // function signUP
 
-function signUP(params) {
+function signUP() {
     let name = prompt("enter your full name: ")
 
     if (name === null || name.toLowerCase() === "exit")
@@ -83,7 +83,8 @@ function signUP(params) {
 
     let confirmPassword = prompt("confirm your password:")
 
-    if (confirmPassword === null || confirmPassword.toLowerCase() === "exit") return
+    if (confirmPassword === null || confirmPassword.toLowerCase() === "exit")
+        return
 
     if (password !== confirmPassword) {
         console.log("passwords do not match.")
@@ -108,7 +109,8 @@ function signUP(params) {
 function login() {
 
     let email = prompt("enter your email:")
-    if (email === null || email.toLowerCase() === "exit") return
+    if (email === null || email.toLowerCase() === "exit")
+        return
 
     email = email.trim().toLowerCase()
 
@@ -120,7 +122,8 @@ function login() {
 
     let password = prompt("enter your password:")
 
-    if (password === null || password.toLowerCase() === "exit") return
+    if (password === null || password.toLowerCase() === "exit")
+        return
 
     if (password !== account.password) {
         console.log("Iicorrect password.")
@@ -160,4 +163,58 @@ function login() {
     console.log(`pdated balance: ${account.balance} DH`)
 
     bankServices(account)
+}
+
+//  function for change password
+function changePassword() {
+
+    let email = prompt("enter your registered email:")
+    if (email === null || email.toLowerCase() === "exit")
+        return
+    email = email.trim().toLowerCase()
+
+    let account = database.find(user => user.email === email)
+    if (!account) {
+        console.log("account not found.");
+        return
+    }
+
+    let oldPassword = prompt("enter your current password :")
+
+    if (oldPassword === null || oldPassword.toLowerCase() === "exit")
+        return
+    if (oldPassword !== account.password) {
+        console.log("incorrect password.");
+        return
+    }
+    let newPassword = prompt("enter your password:")
+    if (newPassword === null || newPassword.toLowerCase() === "exit")
+        return
+
+    let specialCharacters = ["@", "#", "-", "+", "*", "/"]
+
+    if (
+        newPassword !== newPassword.trim() ||
+        newPassword.includes(" ") ||
+        newPassword.length < 7 ||
+        !specialCharacters.some(char => newPassword.includes(char))
+    ) {
+        console.log("invalid new password.")
+        return
+    }
+
+    let confirmPassword = prompt("confirme your new password :")
+
+    if (confirmPassword===nul || confirmPassword.toLowerCase() === "exit")
+        return
+
+    if (newPassword !== confirmPassword){
+        console.log("password do not match.");
+        return
+    }
+
+    account.password = newPassword
+    console.log("password chaged successfully.");
+    
+
 }
