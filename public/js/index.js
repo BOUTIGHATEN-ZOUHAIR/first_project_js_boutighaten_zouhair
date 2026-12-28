@@ -227,7 +227,7 @@ function bankServices(account){
     while (active){
         console.log(`
 ========= BANK SERVICES ========\n
-
+\n
 1. Logout\n
 2. Withdraw Money\n
 3. Deposit Money\n
@@ -307,5 +307,41 @@ function bankServices(account){
                     break;
             }
             console.log(`current balance: ${account.balance} DH`);  
+    }
+}
+let running = true
+
+while (running){
+        console.log(`
+======== WELCOME TO OUR BANK ========\n
+\n
+1. Sign Up\n
+2. Login\n
+3. Change Password\n
+4. Exit
+    `)
+    let choice = prompt("choose an option:")
+
+    if (choice === null || choice.toLowerCase() === "exit"){
+        continue
+    }
+    switch (choice) {
+        case "1":
+            signUP()
+            break;
+        case "2":
+            login()
+            break;
+        case "3":
+            changePassword()
+            break;
+        case "4":
+            console.log("thank you for using our bank.");
+            running = false
+            break;
+        default:
+            console.log("invalid choice.");
+            
+            break;
     }
 }
