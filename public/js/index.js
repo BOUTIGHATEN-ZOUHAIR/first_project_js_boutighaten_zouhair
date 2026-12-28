@@ -9,27 +9,56 @@ class Account {
         this.age = age
         this.password = password
         this.balance = balance
+        this.loan = 0
+        this.investments = []
+        this.history = []
 
     }
 
     addHistory(massage) {
-
+        this.history.push(massage)
     }
 
     deposit(amount) {
+        if (amount <= 0 || amount > 1000) {
+            console.log("invalid depsit amount. ");
+            return
+        }
+        this.balance += amount
+        this.addHistory(`deposit: +${amount} DH`)
+        console.log(`successfully deposited ${amount} DH`);
 
     }
 
     withdraw(amount) {
+        if (amount <= 0 || amount > this.balance) {
+            console.log("insufficient balance or invalid amount.")
+            return
+        }
 
+        this.balance -= amount
+        this.addHistory(`withdraw: -${amount} DH`)
+
+        console.log(`successfully withdrawn ${amount} DH`)
     }
 
-    takeLoan(amoumt) {
+    takeLoan(amount) {
+        let mmaxloan = this.balance * 0.20
+
+        if (amount <= 0 || amount > mmaxloan || this.loan > 0) {
+            console.log("invalid loan amount.");
+            return
+        }
+        this.loen = amount
+        this.balance += amount
+        this.addHistory(`loan received: +${amount} DH`)
+
+        console.log(` loan received: ${amount} DH`);
 
     }
 
     invest(amount) {
-
+      
     }
 
     showHistory() {
@@ -207,24 +236,24 @@ function changePassword() {
 
     let confirmPassword = prompt("confirme your new password :")
 
-    if (confirmPassword===nul || confirmPassword.toLowerCase() === "exit")
+    if (confirmPassword === nul || confirmPassword.toLowerCase() === "exit")
         return
 
-    if (newPassword !== confirmPassword){
+    if (newPassword !== confirmPassword) {
         console.log("password do not match.");
         return
     }
 
     account.password = newPassword
     console.log("password chaged successfully.");
-    
+
 }
 
-function bankServices(account){
+function bankServices(account) {
 
     let active = true
 
-    while (active){
+    while (active) {
         console.log(`
 ========= BANK SERVICES ========\n
 \n
@@ -236,16 +265,16 @@ function bankServices(account){
 6. History
         `)
 
-            let choice = prompt("choise a service:")
-            if(choice ===null || choice.toLocaleLowerCase() === "exit"){
-                continue
-            }
-            switch (choice) {
-                case "1":
-                    console.log("logged out successfully.");
-                    active = false
-                    break;
-                case "2": {
+        let choice = prompt("choise a service:")
+        if (choice === null || choice.toLocaleLowerCase() === "exit") {
+            continue
+        }
+        switch (choice) {
+            case "1":
+                console.log("logged out successfully.");
+                active = false
+                break;
+            case "2": {
 
                 let amount = Number(prompt("enter withdrawal amount:"))
 
@@ -301,18 +330,18 @@ function bankServices(account){
 
                 account.showHistory()
                 break
-            
-                default:
-                    console.log("invalid choice.");
-                    break;
-            }
-            console.log(`current balance: ${account.balance} DH`);  
+
+            default:
+                console.log("invalid choice.");
+                break;
+        }
+        console.log(`current balance: ${account.balance} DH`);
     }
 }
 let running = true
 
-while (running){
-        console.log(`
+while (running) {
+    console.log(`
 ======== WELCOME TO OUR BANK ========\n
 \n
 1. Sign Up\n
@@ -322,7 +351,7 @@ while (running){
     `)
     let choice = prompt("choose an option:")
 
-    if (choice === null || choice.toLowerCase() === "exit"){
+    if (choice === null || choice.toLowerCase() === "exit") {
         continue
     }
     switch (choice) {
@@ -341,7 +370,7 @@ while (running){
             break;
         default:
             console.log("invalid choice.");
-            
+
             break;
     }
 }
